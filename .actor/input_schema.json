@@ -1,0 +1,125 @@
+{
+  "title": "News Sentiment Analyzer Input",
+  "description": "Analyze news sentiment for any topic, company, or keyword. Scrapes news from multiple sources and performs NLP sentiment analysis. Just provide a query to get started.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Query",
+      "description": "Search query — company name, ticker symbol, topic, or keyword phrase. Leave empty to use 'queries' array instead.",
+      "type": "string",
+      "default": "technology news",
+      "editor": "textfield",
+      "prefill": "technology news"
+    },
+    "queries": {
+      "title": "Multiple Queries",
+      "description": "Run multiple queries in a single actor run. Each query gets its own sentiment summary. If both 'query' and 'queries' are provided, 'query' is prepended to the list.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList"
+    },
+    "sources": {
+      "title": "News Sources",
+      "description": "Which news sources to scrape. Google News and Bing News provide the broadest coverage for most queries.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["google_news", "bing_news"],
+      "editor": "stringList"
+    },
+    "maxArticlesPerQuery": {
+      "title": "Max Articles Per Query",
+      "description": "Maximum number of articles to scrape and analyze per query. Higher values give more data but take longer to run.",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Language code for news results (ISO 639-1). Used to filter news to a specific language.",
+      "type": "string",
+      "default": "en",
+      "editor": "textfield"
+    },
+    "country": {
+      "title": "Country",
+      "description": "Country code for regional news results (ISO 3166-1 alpha-2). Affects which regional news appears in results.",
+      "type": "string",
+      "default": "US",
+      "editor": "textfield"
+    },
+    "dateRange": {
+      "title": "Date Range",
+      "description": "How far back to look for articles. Shorter ranges give more current sentiment; longer ranges show trends.",
+      "type": "string",
+      "enum": ["1d", "3d", "7d", "14d", "30d", "90d"],
+      "default": "7d",
+      "editor": "select"
+    },
+    "sentimentModel": {
+      "title": "Sentiment Model",
+      "description": "Sentiment analysis model to use. 'afinn' is faster (word-level scoring). 'pattern' is slower but considers sentence structure.",
+      "type": "string",
+      "enum": ["afinn", "pattern"],
+      "default": "afinn",
+      "editor": "select"
+    },
+    "extractEntities": {
+      "title": "Extract Named Entities",
+      "description": "Extract named entities (people, companies, locations) from articles and include per-entity sentiment scores.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "extractTopics": {
+      "title": "Extract Topics",
+      "description": "Extract and cluster key topics and themes across articles. Useful for identifying what's driving sentiment.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeArticleText": {
+      "title": "Include Full Article Text",
+      "description": "Include the full extracted article text in each output item. Increases dataset size significantly — only enable if you need the raw text.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "minArticleLength": {
+      "title": "Minimum Article Length",
+      "description": "Minimum character length for an article to be analyzed. Articles shorter than this are saved to the dataset with a ARTICLE_TOO_SHORT error and no sentiment score.",
+      "type": "integer",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 5000,
+      "editor": "number"
+    },
+    "groupBySource": {
+      "title": "Group By Source",
+      "description": "Include a per-source sentiment breakdown in the run summary (stored in the Key-Value Store as OUTPUT).",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "groupByDate": {
+      "title": "Group By Date",
+      "description": "Include a daily sentiment time-series in the run summary. Shows how sentiment is trending over time.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "description": "Proxy settings for scraping news sources. Datacenter proxy is sufficient for most news sites.",
+      "type": "object",
+      "default": { "useApifyProxy": true },
+      "editor": "proxy"
+    }
+  }
+}

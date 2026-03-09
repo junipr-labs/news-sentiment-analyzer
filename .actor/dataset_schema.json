@@ -1,0 +1,153 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query",
+        "description": "The search query that produced this article",
+        "example": "technology news"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "description": "Article headline",
+        "example": "Tech Giants Report Record Earnings Amid AI Boom"
+      },
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "Direct URL to the article",
+        "example": "https://www.reuters.com/technology/tech-giants-earnings-2026-03-11/"
+      },
+      "source": {
+        "type": "string",
+        "title": "Source",
+        "description": "Name of the news publication",
+        "example": "Reuters"
+      },
+      "sourceDomain": {
+        "type": "string",
+        "title": "Source Domain",
+        "description": "Domain of the news publication",
+        "example": "reuters.com"
+      },
+      "publishedAt": {
+        "type": ["string", "null"],
+        "title": "Published At",
+        "description": "ISO 8601 publication timestamp, or null if not parseable",
+        "example": "2026-03-11T08:30:00.000Z"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO 8601 timestamp when this article was scraped",
+        "example": "2026-03-11T12:00:00.000Z"
+      },
+      "sentiment": {
+        "type": ["object", "null"],
+        "title": "Sentiment",
+        "description": "Sentiment analysis result, or null if article was too short or failed analysis",
+        "properties": {
+          "score": {
+            "type": "number",
+            "description": "Normalized sentiment score from -1 (very negative) to 1 (very positive)",
+            "example": 0.45
+          },
+          "magnitude": {
+            "type": "number",
+            "description": "Strength of sentiment regardless of direction, from 0 to 1",
+            "example": 0.72
+          },
+          "label": {
+            "type": "string",
+            "description": "Human-readable sentiment label: positive, negative, or neutral",
+            "enum": ["positive", "negative", "neutral"],
+            "example": "positive"
+          },
+          "confidence": {
+            "type": "number",
+            "description": "Confidence in the sentiment score based on ratio of sentiment-bearing words, from 0 to 1",
+            "example": 0.63
+          }
+        }
+      },
+      "entities": {
+        "type": "array",
+        "title": "Named Entities",
+        "description": "Named entities extracted from the article with per-entity sentiment scores",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string", "example": "Apple" },
+            "type": { "type": "string", "enum": ["person", "organization", "location", "product", "event", "other"], "example": "organization" },
+            "count": { "type": "integer", "example": 5 },
+            "sentimentScore": { "type": "number", "example": 0.38 }
+          }
+        }
+      },
+      "topics": {
+        "type": "array",
+        "title": "Topics",
+        "description": "Key topic terms extracted from the article text",
+        "items": { "type": "string" },
+        "example": ["earnings", "revenue", "artificial", "intelligence", "growth"]
+      },
+      "articleLength": {
+        "type": "integer",
+        "title": "Article Length",
+        "description": "Character count of extracted article text",
+        "example": 1842
+      },
+      "articleText": {
+        "type": ["string", "null"],
+        "title": "Article Text",
+        "description": "Full extracted article text. Only populated when includeArticleText is true.",
+        "example": null
+      },
+      "articleSnippet": {
+        "type": "string",
+        "title": "Article Snippet",
+        "description": "Short preview of the article content (up to 300 characters)",
+        "example": "Tech giants Apple, Microsoft, and Nvidia reported record earnings driven by AI infrastructure spending..."
+      },
+      "imageUrl": {
+        "type": ["string", "null"],
+        "title": "Image URL",
+        "description": "URL of the article's primary image, or null if none found",
+        "example": "https://static.reuters.com/resources/r/?m=02&d=20260311&t=2&i=1234567890"
+      },
+      "errors": {
+        "type": "array",
+        "title": "Errors",
+        "description": "List of error codes encountered while processing this article. An empty array means no errors.",
+        "items": { "type": "string" },
+        "example": []
+      }
+    },
+    "required": ["query", "title", "url", "source", "sourceDomain", "scrapedAt", "errors"]
+  },
+  "views": {
+    "overview": {
+      "title": "News Sentiment Results",
+      "description": "Per-article sentiment analysis results",
+      "transformation": {
+        "fields": ["query", "title", "source", "publishedAt", "sentiment", "articleLength", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "query": { "label": "Query", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "source": { "label": "Source", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "date" },
+          "sentiment": { "label": "Sentiment", "format": "object" },
+          "articleLength": { "label": "Length (chars)", "format": "number" },
+          "url": { "label": "Article URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

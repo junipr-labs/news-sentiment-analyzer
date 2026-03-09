@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "news-sentiment-analyzer",
+  "title": "News Sentiment Analyzer",
+  "description": "Scrape news articles for any topic or company and analyze sentiment. Get per-article sentiment scores, aggregate trends, entity extraction, and source breakdowns. Zero-config, no external API keys needed.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "meta": {
+    "categories": ["NEWS", "AI"],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 512,
+      "timeoutSecs": 600
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

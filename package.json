@@ -1,0 +1,28 @@
+{
+  "name": "@junipr/news-sentiment-analyzer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scrape news articles for any topic or company and analyze sentiment with NLP. Zero-config, no external API keys needed.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0",
+    "cheerio": "^1.0.0",
+    "sentiment": "^5.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0",
+    "@types/sentiment": "^5.0.4"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}

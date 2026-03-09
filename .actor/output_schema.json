@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "News Sentiment Analyzer Output",
+  "description": "Per-article sentiment analysis results, plus an aggregate run summary in the Key-Value Store (OUTPUT key) with source breakdowns, time-series data, trending topics, and top entities.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Analyzed Articles",
+      "description": "Per-article sentiment analysis results with scores, entities, topics, and metadata.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
